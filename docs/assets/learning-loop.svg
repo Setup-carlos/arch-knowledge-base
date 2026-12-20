@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 752" width="640" height="752" role="img" aria-labelledby="title desc">
+<title id="title">从阅读到复测</title>
+<desc id="desc">知识输入、知识理解、知识关联、实践验证、知识输出、反思与修正。复测发现反例后重新查证。</desc>
+<rect x="0" y="0" width="640" height="752" rx="18" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="24" y="44" font-size="30" fill="#132b40" font-weight="700" text-anchor="start">从阅读到复测</text>
+<text x="24" y="77" font-size="20" fill="#465d72" font-weight="500" text-anchor="start">每一阶段都留下可检查的结果。</text>
+<rect x="22" y="104" width="552" height="82" rx="15" fill="#eef4ff" stroke="#275eba" stroke-width="1.6"/>
+<text x="42" y="139" font-size="21" fill="#275eba" font-weight="700" text-anchor="start">01</text>
+<text x="93" y="139" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">知识输入</text>
+<text x="93" y="170" font-size="21" fill="#275eba" font-weight="500" text-anchor="start">固定来源和版本，提出可验证的问题</text>
+<path d="M297 189v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="22" y="213" width="552" height="82" rx="15" fill="#eaf6fc" stroke="#116384" stroke-width="1.6"/>
+<text x="42" y="248" font-size="21" fill="#116384" font-weight="700" text-anchor="start">02</text>
+<text x="93" y="248" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">知识理解</text>
+<text x="93" y="279" font-size="21" fill="#116384" font-weight="500" text-anchor="start">合上资料，用自己的话解释机制</text>
+<path d="M297 298v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="22" y="322" width="552" height="82" rx="15" fill="#efefff" stroke="#514cb3" stroke-width="1.6"/>
+<text x="42" y="357" font-size="21" fill="#514cb3" font-weight="700" text-anchor="start">03</text>
+<text x="93" y="357" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">知识关联</text>
+<text x="93" y="388" font-size="21" fill="#514cb3" font-weight="500" text-anchor="start">画出上下游、状态与依赖</text>
+<path d="M297 407v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="22" y="431" width="552" height="82" rx="15" fill="#e9f8f4" stroke="#006f6b" stroke-width="1.6"/>
+<text x="42" y="466" font-size="21" fill="#006f6b" font-weight="700" text-anchor="start">04</text>
+<text x="93" y="466" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">实践验证</text>
+<text x="93" y="497" font-size="21" fill="#006f6b" font-weight="500" text-anchor="start">记录基线，改变一个条件并复测</text>
+<path d="M297 516v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="22" y="540" width="552" height="82" rx="15" fill="#f6f0ff" stroke="#7842ae" stroke-width="1.6"/>
+<text x="42" y="575" font-size="21" fill="#7842ae" font-weight="700" text-anchor="start">05</text>
+<text x="93" y="575" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">知识输出</text>
+<text x="93" y="606" font-size="21" fill="#7842ae" font-weight="500" text-anchor="start">提交案例、图或架构决策记录</text>
+<path d="M297 625v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="22" y="649" width="552" height="82" rx="15" fill="#fff6e7" stroke="#9e510b" stroke-width="1.6"/>
+<text x="42" y="684" font-size="21" fill="#9e510b" font-weight="700" text-anchor="start">06</text>
+<text x="93" y="684" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">反思与修正</text>
+<text x="93" y="715" font-size="21" fill="#9e510b" font-weight="500" text-anchor="start">找出反例，决定下一次验证什么</text>
+<path d="M575 690H607V145H579" fill="none" stroke="#006f6b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path d="M587 137L578 145L587 153" fill="none" stroke="#006f6b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

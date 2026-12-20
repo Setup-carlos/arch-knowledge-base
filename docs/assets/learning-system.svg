@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 759" width="640" height="759" role="img" aria-labelledby="title desc">
+<title id="title">学习记录与工程成果如何关联</title>
+<desc id="desc">设备访问工作台，原生视图读取八类数据。提交和报告由人审核并关联，个人记录留在 Notion。</desc>
+<rect x="0" y="0" width="640" height="759" rx="18" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="24" y="44" font-size="30" fill="#132b40" font-weight="700" text-anchor="start">学习记录与工程成果如何关联</text>
+<text x="24" y="77" font-size="20" fill="#465d72" font-weight="500" text-anchor="start">同一份记录供多端查看，工程成果用链接追溯。</text>
+<rect x="20" y="103" width="192" height="54" rx="15" fill="#fff" stroke="#a7bace" stroke-width="1.6"/>
+<text x="116" y="139" font-size="23" fill="#132b40" font-weight="600" text-anchor="middle">Windows</text>
+<rect x="224" y="103" width="192" height="54" rx="15" fill="#fff" stroke="#a7bace" stroke-width="1.6"/>
+<text x="320" y="139" font-size="23" fill="#132b40" font-weight="600" text-anchor="middle">平板</text>
+<rect x="428" y="103" width="192" height="54" rx="15" fill="#fff" stroke="#a7bace" stroke-width="1.6"/>
+<text x="524" y="139" font-size="23" fill="#132b40" font-weight="600" text-anchor="middle">手机</text>
+<path d="M116 158V174H524V158M320 158V191" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="191" width="600" height="137" rx="15" fill="#eaf2ff" stroke="#6187bf" stroke-width="1.6"/>
+<text x="320" y="227" font-size="25" fill="#275eba" font-weight="700" text-anchor="middle">工作台 · 选择任务</text>
+<rect x="36" y="240" width="278" height="35" rx="7" fill="#d9e7fc" stroke="none" stroke-width="1.6"/>
+<text x="175" y="265" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">今日任务</text>
+<rect x="326" y="240" width="278" height="35" rx="7" fill="#d9e7fc" stroke="none" stroke-width="1.6"/>
+<text x="465" y="265" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">实时队列</text>
+<rect x="36" y="281" width="278" height="35" rx="7" fill="#d9e7fc" stroke="none" stroke-width="1.6"/>
+<text x="175" y="306" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">学习主线</text>
+<rect x="326" y="281" width="278" height="35" rx="7" fill="#d9e7fc" stroke="none" stroke-width="1.6"/>
+<text x="465" y="306" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">核心索引</text>
+<path d="M320 330v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="355" width="600" height="68" rx="15" fill="#ecf8f6" stroke="#006f6b" stroke-width="1.6"/>
+<text x="320" y="397" font-size="21" fill="#006f6b" font-weight="600" text-anchor="middle">原生视图 · 按日期、执行状态或核验状态筛选</text>
+<path d="M320 425v21m-6 -6 6 6 6 -6" fill="none" stroke="#8295a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="20" y="451" width="600" height="150" rx="15" fill="#fff" stroke="#a7bace" stroke-width="1.6"/>
+<text x="320" y="489" font-size="25" fill="#132b40" font-weight="700" text-anchor="middle">Notion · 八个数据源</text>
+<rect x="35" y="503" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="102" y="529" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">课程</text>
+<rect x="180" y="503" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="247" y="529" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">知识</text>
+<rect x="325" y="503" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="392" y="529" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">资源</text>
+<rect x="470" y="503" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="537" y="529" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">能力</text>
+<rect x="35" y="548" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="102" y="574" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">考核</text>
+<rect x="180" y="548" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="247" y="574" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">项目</text>
+<rect x="325" y="548" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="392" y="574" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">证据</text>
+<rect x="470" y="548" width="135" height="36" rx="6" fill="#edf2f7" stroke="none" stroke-width="1.6"/>
+<text x="537" y="574" font-size="21" fill="#132b40" font-weight="500" text-anchor="middle">复盘</text>
+<path d="M320 602V626M163 649V626H477V649" fill="none" stroke="#7842ae" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="181" y="606" width="278" height="38" rx="15" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<text x="320" y="632" font-size="20" fill="#7842ae" font-weight="600" text-anchor="middle">手动关联提交或报告</text>
+<rect x="20" y="651" width="294" height="88" rx="15" fill="#f6f0ff" stroke="#7842ae" stroke-width="1.6"/>
+<text x="167" y="687" font-size="23" fill="#7842ae" font-weight="700" text-anchor="middle">GitHub</text>
+<text x="167" y="718" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">可公开复用的成果</text>
+<rect x="326" y="651" width="294" height="88" rx="15" fill="#f6f0ff" stroke="#7842ae" stroke-width="1.6"/>
+<text x="473" y="687" font-size="23" fill="#7842ae" font-weight="700" text-anchor="middle">受控工程仓库</text>
+<text x="473" y="718" font-size="20" fill="#132b40" font-weight="500" text-anchor="middle">内部代码与测试报告</text>
+</g>
+</svg>

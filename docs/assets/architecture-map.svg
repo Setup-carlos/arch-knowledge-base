@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 666" width="640" height="666" role="img" aria-labelledby="title desc">
+<title id="title">系统架构师的十项能力</title>
+<desc id="desc">计算机基础、软件工程、分布式系统、数据架构、应用架构、基础设施、DevOps 工程、稳定性工程、安全架构、架构治理</desc>
+<rect x="0" y="0" width="640" height="666" rx="18" fill="#f8fafc" stroke="none" stroke-width="1.6"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="24" y="44" font-size="30" fill="#132b40" font-weight="700" text-anchor="start">系统架构师的十项能力</text>
+<text x="24" y="77" font-size="20" fill="#465d72" font-weight="500" text-anchor="start">从一个工程问题出发，选择最相关的能力。</text>
+<rect x="20" y="105" width="294" height="98" rx="15" fill="#e9f8f4" stroke="#006f6b" stroke-width="1.6"/>
+<text x="35" y="144" font-size="20" fill="#006f6b" font-weight="700" text-anchor="start">01</text>
+<text x="75" y="145" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">计算机基础</text>
+<text x="36" y="182" font-size="21" fill="#006f6b" font-weight="500" text-anchor="start">系统 · 网络 · 存储</text>
+<rect x="326" y="105" width="294" height="98" rx="15" fill="#eaf8fa" stroke="#0b7284" stroke-width="1.6"/>
+<text x="341" y="144" font-size="20" fill="#0b7284" font-weight="700" text-anchor="start">02</text>
+<text x="381" y="145" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">软件工程</text>
+<text x="342" y="182" font-size="21" fill="#0b7284" font-weight="500" text-anchor="start">设计模式 · 模块边界</text>
+<rect x="20" y="215" width="294" height="98" rx="15" fill="#eaf6fc" stroke="#116384" stroke-width="1.6"/>
+<text x="35" y="254" font-size="20" fill="#116384" font-weight="700" text-anchor="start">03</text>
+<text x="75" y="255" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">分布式系统</text>
+<text x="36" y="292" font-size="21" fill="#116384" font-weight="500" text-anchor="start">一致性 · 共识 · 事务</text>
+<rect x="326" y="215" width="294" height="98" rx="15" fill="#eef4ff" stroke="#275eba" stroke-width="1.6"/>
+<text x="341" y="254" font-size="20" fill="#275eba" font-weight="700" text-anchor="start">04</text>
+<text x="381" y="255" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">数据架构</text>
+<text x="342" y="292" font-size="21" fill="#275eba" font-weight="500" text-anchor="start">数仓 · 湖仓 · 实时计算</text>
+<rect x="20" y="325" width="294" height="98" rx="15" fill="#efefff" stroke="#514cb3" stroke-width="1.6"/>
+<text x="35" y="364" font-size="20" fill="#514cb3" font-weight="700" text-anchor="start">05</text>
+<text x="75" y="365" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">应用架构</text>
+<text x="36" y="402" font-size="21" fill="#514cb3" font-weight="500" text-anchor="start">微服务 · API · 消息</text>
+<rect x="326" y="325" width="294" height="98" rx="15" fill="#f6f0ff" stroke="#7842ae" stroke-width="1.6"/>
+<text x="341" y="364" font-size="20" fill="#7842ae" font-weight="700" text-anchor="start">06</text>
+<text x="381" y="365" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">基础设施</text>
+<text x="342" y="402" font-size="21" fill="#7842ae" font-weight="500" text-anchor="start">Linux · 容器 · K8s</text>
+<rect x="20" y="435" width="294" height="98" rx="15" fill="#fff0f8" stroke="#a12e71" stroke-width="1.6"/>
+<text x="35" y="474" font-size="20" fill="#a12e71" font-weight="700" text-anchor="start">07</text>
+<text x="75" y="475" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">DevOps 工程</text>
+<text x="36" y="512" font-size="21" fill="#a12e71" font-weight="500" text-anchor="start">CI/CD · IaC · 自动化</text>
+<rect x="326" y="435" width="294" height="98" rx="15" fill="#fff6e7" stroke="#9e510b" stroke-width="1.6"/>
+<text x="341" y="474" font-size="20" fill="#9e510b" font-weight="700" text-anchor="start">08</text>
+<text x="381" y="475" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">稳定性工程</text>
+<text x="342" y="512" font-size="21" fill="#9e510b" font-weight="500" text-anchor="start">SRE · 高可用 · 容灾</text>
+<rect x="20" y="545" width="294" height="98" rx="15" fill="#fff0f2" stroke="#ae3151" stroke-width="1.6"/>
+<text x="35" y="584" font-size="20" fill="#ae3151" font-weight="700" text-anchor="start">09</text>
+<text x="75" y="585" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">安全架构</text>
+<text x="36" y="622" font-size="21" fill="#ae3151" font-weight="500" text-anchor="start">认证 · 授权 · 审计</text>
+<rect x="326" y="545" width="294" height="98" rx="15" fill="#eff3f6" stroke="#465d72" stroke-width="1.6"/>
+<text x="341" y="584" font-size="20" fill="#465d72" font-weight="700" text-anchor="start">10</text>
+<text x="381" y="585" font-size="25" fill="#132b40" font-weight="700" text-anchor="start">架构治理</text>
+<text x="342" y="622" font-size="21" fill="#465d72" font-weight="500" text-anchor="start">决策 · 标准 · 成本</text>
+</g>
+</svg>
