@@ -1,12 +1,21 @@
 # Termux Git 与 GitHub 日常操作手册
 
-- 版本：V1.0
+- 版本：V1.1
 - 更新日期：2026-12-21
 - 环境：Android / Termux / Bash / Git / GitHub CLI
 - 工作空间：`~/projects`
 - 示例仓库：`Setup-carlos/arch-knowledge-base`
 
 本文是日常 Git 操作 SOP。Android 文件导入及 PDF 上传详见 [文件上传手册](termux-github-workflow.md)。
+
+## 快速入口
+
+| 我要做什么 | 阅读章节 |
+| --- | --- |
+| 每天修改并上传文件 | [日常提交](#3-日常提交标准流程) |
+| 创建或克隆仓库 | [仓库管理](#2-仓库管理) |
+| 不想记太多命令 | [交互式 Git](#8-termux-交互式-git可选) |
+| 推送失败或发生冲突 | [故障速查](#9-故障速查) |
 
 ## 1. 首次配置
 
@@ -75,6 +84,25 @@ gh repo create demo --private --source=. --remote=origin --push
 
 ## 3. 日常提交标准流程
 
+```mermaid
+flowchart TD
+ A[进入项目目录] --> B[git status]
+ B --> C{工作区干净?}
+ C -->|否| D[检查并处理已有修改]
+ C -->|是| E[git pull --ff-only]
+ E --> F{同步成功?}
+ F -->|否| G[停止并排查]
+ F -->|是| H[编辑或复制文件]
+ H --> I[git add]
+ I --> J[检查暂存内容]
+ J --> K[git commit]
+ K --> L[git push]
+ L --> M[验证远程文件]
+```
+
+> 已有待提交修改时，不要为了同步而丢弃文件。先审查并保存修改，再决定如何整合远程历史。
+
+
 ```bash
 cd ~/projects/arch-knowledge-base
 git status -sb
@@ -108,10 +136,15 @@ gh repo view --web
 
 ## 4. Git 核心运行机制
 
-```text
-工作区 --add--> 暂存区 --commit--> 本地仓库 --push--> GitHub
-工作区 <--merge / fast-forward-- 本地仓库 <--fetch-- GitHub
-```
+![Git 四区架构图](assets/git-four-areas.svg)
+
+| 比较对象 | 命令 |
+| --- | --- |
+| 工作区与暂存区（已跟踪文件） | `git diff` |
+| 暂存区与 HEAD | `git diff --cached` |
+| 本地 HEAD 与远程追踪分支 | `git log --left-right HEAD...origin/main` |
+
+远程追踪分支是本地记录，先 fetch 才能获取最新远程状态。
 
 - add：将指定内容加入索引。
 - commit：根据暂存区创建本地提交。
@@ -173,6 +206,22 @@ restore 会丢弃指定的未暂存修改，执行前检查 diff 并备份。rev
 
 ### 多设备分叉
 
+```mermaid
+flowchart TD
+ A[git fetch origin] --> B[检查本地与远程提交]
+ B --> C{分支关系}
+ C -->|仅远程领先| D[git pull --ff-only]
+ C -->|仅本地领先| E[审查后 git push]
+ C -->|双方分叉| F[判断本地提交是否已共享]
+ F -->|未共享且工作区干净| G[可选择 rebase]
+ F -->|已共享| H[按团队规范合并]
+ G --> I{发生冲突?}
+ I -->|是| J[解决冲突或 abort]
+ I -->|否| E
+ J -->|解决并继续完成| E
+```
+
+
 ```bash
 git fetch origin
 git status -sb
@@ -191,6 +240,18 @@ lazygit
 ```
 
 使用方向键选择文件，Space 暂存，c 提交，P 推送，p 拉取，? 查看当前版本快捷键，q 退出。软件包是否可用取决于当前软件源。Lazygit 不改变 Git 的底层机制。
+
+### Lazygit 实操验收
+
+| 步骤 | 操作 | 验收 |
+| --- | --- | --- |
+| 1 | 修改一个测试文档并打开 lazygit | 文件面板显示修改 |
+| 2 | 选中文件，按 Space | 文件进入暂存区 |
+| 3 | 检查差异，按 c 输入提交说明 | 出现新提交 |
+| 4 | 按 P 推送 | 无推送错误 |
+| 5 | 退出后执行 git status -sb | 无意外修改或未推送提交 |
+
+快捷键以当前版本帮助为准。先在测试分支练习。
 
 可选快捷命令：
 
@@ -235,3 +296,4 @@ git config --global alias.lg "log --oneline --graph --all"
 | 版本 | 日期 | 内容 |
 | --- | --- | --- |
 | V1.0 | 2026-12-21 | 建立日常 Git/GitHub 操作 SOP，与文件上传手册分工 |
+| V1.1 | 2026-12-21 | 增加快速导航、SVG 四区架构图、提交与分叉流程图、Lazygit 验收步骤 |
