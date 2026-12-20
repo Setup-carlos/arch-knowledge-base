@@ -1,299 +1,270 @@
-# Termux Git 与 GitHub 日常操作手册
+# Termux 上的 Git 与 GitHub
 
-- 版本：V1.1
-- 更新日期：2026-12-21
-- 环境：Android / Termux / Bash / Git / GitHub CLI
-- 工作空间：`~/projects`
-- 示例仓库：`Setup-carlos/arch-knowledge-base`
+**日常操作手册 · V1.2 · 2026-12-21**　适用于 Android、Termux、Bash，示例分支为 `main`。
 
-本文是日常 Git 操作 SOP。Android 文件导入及 PDF 上传详见 [文件上传手册](termux-github-workflow.md)。
+[日常提交](#日常提交) · [推送后找不到文件](#推送后找不到文件) · [多端同步](#多端同步) · [首次配置](#首次配置) · [仓库管理](#仓库管理) · [分支与协作](#分支与协作) · [Lazygit](#lazygit) · [故障与撤销](#故障与撤销)
 
-## 快速入口
+## 日常提交
 
-| 我要做什么 | 阅读章节 |
+**用法**　已有仓库且允许直接更新 `main` 时，分段执行。任一步报错就停下。只想同步平板，完成第一步即可。
+
+### 1. 核对目标，再同步
+
+```bash
+cd ~/projects/arch-knowledge-base &&
+git status -sb &&
+git remote get-url origin &&
+git remote get-url --push --all origin &&
+gh repo view Setup-carlos/arch-knowledge-base --json nameWithOwner,visibility
+```
+
+确认拉取地址和所有推送地址都指向上面的仓库。`PUBLIC` 表示任何人都可阅读。仓库可见性与文件能否公开发布要分别确认。不要分享含凭据的远程地址截图。
+
+若 `main` 跟踪 `origin/main`，本地没有改动和领先提交，可以快进同步。已有修改时先看[状态表](#推送后找不到文件)，有 `ahead` 或拉取失败时看[多端同步](#多端同步)。
+
+```bash
+git pull --ff-only
+```
+
+### 2. 改文件，检查暂存内容
+
+编辑并保存 `README.md` 后执行下列命令。要从平板导入文件，改走 [Android 文件导入](termux-github-workflow.md)，完成后直接回到第 3 步。
+
+```bash
+git diff -- README.md
+git add -- README.md
+git diff --cached --stat
+git diff --cached
+```
+
+`git diff` 默认只显示已跟踪文件的未暂存修改。首次新增文件时，先 `add` 再看 `--cached`。按 `q` 退出分页。**检查整个暂存区**，误选的文件可用 `git restore --staged -- 文件名` 取消暂存，保留本地内容。
+
+### 3. 提交后，审查即将发布的历史
+
+确认暂存区只有预期变更。把提交说明换成本次实际改动。
+
+```bash
+git commit -m "docs: update README"
+```
+
+**已经提交过的文件，从这里继续。**
+
+```bash
+git fetch origin &&
+git rev-list --left-right --count HEAD...origin/main &&
+git log --oneline --name-status origin/main..HEAD
+```
+
+刚创建一个提交，通常显示 `1  0`，左边是本地独有数，右边是远端独有数。逐个核对提交和路径，必要时用 `git log -p origin/main..HEAD` 查看文本变化。**即使最后一版删掉某个文件，前面的提交也可能包含它。** 数量或内容有疑问就暂停，右侧大于零先看[多端同步](#多端同步)。
+
+### 4. 推送并验收
+
+仅当当前分支是 `main`、本地有待发布提交、远端独有数为零且内容已核对时执行。
+
+```bash
+git push origin main &&
+git fetch origin &&
+git rev-list --left-right --count HEAD...origin/main &&
+git status -sb
+```
+
+预期计数为 `0  0`，表示两端提交一致。状态下方无文件表示本地没有待处理的改动。最后在 GitHub 的 `main` 分支打开目标文件，或用 `git show origin/main:README.md` 查看远端记录中的文本。导入二进制文件时按[文件核验步骤](termux-github-workflow.md#核验远端文件)检查。
+
+## 推送后找不到文件
+
+**先执行 `git status -sb`，判断文件停在哪一步。** `Everything up-to-date` 只说明这次推送没有需要更新的引用。若有合并或变基冲突，先按[多端同步](#多端同步)处理。
+
+```mermaid
+flowchart TD
+    A{"目标文件有改动吗？"}
+    A -->|有| B{"已暂存需要的内容吗？"}
+    B -->|否| C["核对修改，再 git add"]
+    C --> D["检查暂存区，再 git commit"]
+    B -->|是| D
+    A -->|没有| E["获取远端记录，检查提交数"]
+    D --> E
+    E -->|仅本地领先| F["审查后推送"]
+    E -->|其他情况| G["按多端同步表处理"]
+```
+
+![从工作区经暂存区、本地提交到 GitHub，fetch 只更新本地远程跟踪记录](assets/git-four-areas.svg)
+
+短状态的第一列表示暂存区相对上次提交的变化，第二列表示工作区相对暂存区的变化。`??` 表示未跟踪。下表用 `·` 标出实际输出中的空格。
+
+| 看到什么 | 下一步 |
 | --- | --- |
-| 每天修改并上传文件 | [日常提交](#3-日常提交标准流程) |
-| 创建或克隆仓库 | [仓库管理](#2-仓库管理) |
-| 不想记太多命令 | [交互式 Git](#8-termux-交互式-git可选) |
-| 推送失败或发生冲突 | [故障速查](#9-故障速查) |
+| `?? note.md` | 新文件还未跟踪，确认内容后 `git add -- note.md` |
+| `·M note.md` | 修改未暂存，先用 `git diff` 阅读 |
+| `A·` 或 `M·` | 已暂存，检查 `git diff --cached` 后提交 |
+| `MM note.md` | 暂存后又改过。比较两次 diff，要纳入新改动就再次 `add` |
+| `ahead 1` | 已有本地提交，按第 3 步检查历史，无需重复提交 |
+| 没有文件也没有领先提示 | 检查 `git branch -vv`、推送目标和 `git log -1 -- 文件名` |
 
-## 1. 首次配置
+**自测**　把端口从 8080 改成 8081 后暂存，又改成 8082，直接提交并推送。GitHub 会看到哪个值？
 
-已有 Git 和 GitHub 认证的设备跳过本节。
+<details>
+<summary>查看答案和验证方法</summary>
+
+GitHub 收到 8081。工作区仍是 8082，状态为 `·M`。执行 `git diff` 可看到 8081 到 8082 的变化，此时 `git diff --cached` 为空。
+
+</details>
+
+## 多端同步
+
+当平板、电脑或 GitHub 网页都改过 `main`，先在本地 `main` 上刷新记录。`origin/main` 是本地上次获取的远端位置。`fetch` 不改动工作区。
+
+```bash
+git fetch origin &&
+git rev-list --left-right --count HEAD...origin/main &&
+git log --oneline --left-right HEAD...origin/main
+```
+
+| 左为本地，右为远端 | 工作区干净时的处理 |
+| --- | --- |
+| `0  0` | 已同步 |
+| `0  2` | 仅远端领先，执行 `git pull --ff-only` |
+| `1  0` | 仅本地领先，审查后推送 |
+| `1  2` | 两端各有新提交，按下图处理 |
+
+```mermaid
+flowchart TD
+    A{"本地独有提交已共享吗？"}
+    A -->|已共享或不确定| B["保留历史，按协作约定合并"]
+    A -->|未共享且工作区干净| C["git rebase origin/main"]
+    C --> D{"有冲突吗？"}
+    D -->|没有| E["复查差异和待推送历史"]
+    D -->|有| F{"能确认正确内容吗？"}
+    F -->|能| G["编辑后暂存，再继续变基"]
+    G --> D
+    F -->|不能| H["git rebase --abort"]
+```
+
+- **继续变基**　用 `git status` 找出冲突文件，编辑并移除冲突标记。逐个执行 `git add -- 文件名`，再执行 `git rebase --continue`。完成后从日常提交第 3 步的 `fetch` 开始复查。
+- **保留历史**　团队允许合并提交时，执行 `git merge origin/main`。有冲突则解决、暂存，再执行 `git merge --continue`。要放弃本次合并，用 `git merge --abort`。
+- **推送被拒绝**　重新获取远程状态，不要用强制推送覆盖其他设备的工作。
+
+## 首次配置
+
+已完成认证的设备可跳过。新设备执行下列命令，选择 GitHub.com、HTTPS 和浏览器授权。
 
 ```bash
 pkg install git gh
-git --version
-gh --version
-git config --global user.name "Setup-carlos"
-git config --global user.email "你的GitHub邮箱"
-git config --global init.defaultBranch main
-git config --global core.quotepath false
-git config --global pull.ff only
 gh auth login
 gh auth setup-git
 gh auth status
 mkdir -p ~/projects
+git config --global init.defaultBranch main
+git config --global core.quotepath false
 ```
 
-邮箱替换为自己的已验证邮箱或 GitHub noreply 邮箱。登录选择 GitHub.com、HTTPS、浏览器授权。不要在命令、文档或仓库中保存 Token。设备应启用屏幕锁；gh 在无系统凭据存储时可能将凭据保存于配置文件。
-
-## 2. 仓库管理
-
-### 克隆已有仓库
+Git 提交署名和 GitHub 登录分别配置。下列命令适用于个人设备，执行前换成自己的署名和 GitHub 提供的 noreply 邮箱或已验证邮箱。多账号设备可在各仓库内去掉 `--global` 分别设置。
 
 ```bash
-cd ~/projects
-gh repo clone Setup-carlos/arch-knowledge-base
-cd arch-knowledge-base
-git remote -v
-git status -sb
+git config --global user.name "你的署名"
+git config --global user.email "你的提交邮箱"
 ```
 
-已有本地副本时直接进入目录，不重复克隆。
+把仓库放在 Termux 的 `~/projects` 下。不要把 `~/.config/gh`、私钥、令牌或企业内部数据放进仓库。
 
-### 新建仓库（示例，按需执行）
+## 仓库管理
+
+已有本地副本时直接进入目录。首次在平板上使用这个仓库时执行一次克隆。
 
 ```bash
-cd ~/projects
-mkdir demo && cd demo && git init -b main
+cd ~/projects && gh repo clone Setup-carlos/arch-knowledge-base
 ```
 
-确认当前目录正确且初始化成功，再执行：
+<details>
+<summary>从零创建另一个私有练习仓库</summary>
+
+仅当本地与 GitHub 都没有同名项目时执行。任一步失败，先检查当前目录及远程仓库是否已经创建。
 
 ```bash
-printf '# Demo\n' > README.md
-git add -- README.md
-git commit -m "docs: initialize project"
-gh repo create demo --private --source=. --remote=origin --push
+cd ~/projects &&
+mkdir git-practice &&
+cd git-practice &&
+git init -b main &&
+printf '# Git practice\n' > README.md &&
+git add -- README.md &&
+git commit -m "docs: initialize practice" &&
+gh repo create git-practice --private --source=. --remote=origin --push
 ```
 
-仅适用于尚未存在同名远程仓库、尚未配置 origin 的新项目。已有远程空仓库时，使用 git remote add origin URL（若 origin 已存在则检查并按需 set-url），然后 git push -u origin main。远程已有历史时优先克隆后复制本地文件。
+若远程仓库已建且为空，本地已有首个提交但没有 `origin`，用 `git remote add origin 仓库地址` 关联，再执行 `git push -u origin main`。若远端已有提交，先克隆到独立目录再复制所需文件。
 
-### GitHub 常用命令
+</details>
 
-| 操作 | 命令 |
-| --- | --- |
-| 列出仓库 | gh repo list |
-| 交互式创建仓库 | gh repo create |
-| 克隆开源项目 | gh repo clone OWNER/REPO |
-| Fork 并克隆 | gh repo fork OWNER/REPO --clone |
-| 查看仓库 | gh repo view |
-| 浏览器打开 | gh repo view --web |
-| 查看认证 | gh auth status |
+## 分支与协作
 
-## 3. 日常提交标准流程
-
-```mermaid
-flowchart TD
- A[进入项目目录] --> B[git status]
- B --> C{工作区干净?}
- C -->|否| D[检查并处理已有修改]
- C -->|是| E[git pull --ff-only]
- E --> F{同步成功?}
- F -->|否| G[停止并排查]
- F -->|是| H[编辑或复制文件]
- H --> I[git add]
- I --> J[检查暂存内容]
- J --> K[git commit]
- K --> L[git push]
- L --> M[验证远程文件]
-```
-
-> 已有待提交修改时，不要为了同步而丢弃文件。先审查并保存修改，再决定如何整合远程历史。
-
+主分支受保护或需要他人审阅时，先完成日常步骤 1，从已同步的 `main` 创建分支。
 
 ```bash
-cd ~/projects/arch-knowledge-base
-git status -sb
-git pull --ff-only
-```
-
-先检查工作区，若存在意外修改或 pull 失败，停止并处理。同步后编辑目标文件，例如 README.md：
-
-```bash
-git diff
-git add -- README.md
-git diff --cached
-git status
-```
-
-确认所有暂存内容符合预期后：
-
-```bash
-git commit -m "docs: update README" && git push
-```
-
-验证：
-
-```bash
-git status -sb
-git log -1 --oneline
-gh repo view --web
-```
-
-首次推送新分支使用 git push -u origin HEAD。不要盲目 git add .；二进制文件用 git diff --cached --stat 检查路径和变更规模。
-
-## 4. Git 核心运行机制
-
-![Git 四区架构图](assets/git-four-areas.svg)
-
-| 比较对象 | 命令 |
-| --- | --- |
-| 工作区与暂存区（已跟踪文件） | `git diff` |
-| 暂存区与 HEAD | `git diff --cached` |
-| 本地 HEAD 与远程追踪分支 | `git log --left-right HEAD...origin/main` |
-
-远程追踪分支是本地记录，先 fetch 才能获取最新远程状态。
-
-- add：将指定内容加入索引。
-- commit：根据暂存区创建本地提交。
-- push：推送提交及相关对象，不直接上传工作区或暂存区。
-- fetch：更新远程追踪引用，不直接修改工作区。
-- pull --ff-only：获取远程更新，仅允许快进整合，分叉时停止。
-
-## 5. 日常命令速查
-
-| 操作 | 命令 |
-| --- | --- |
-| 当前状态 | git status -sb |
-| 未暂存差异 | git diff |
-| 已暂存差异 | git diff --cached |
-| 提交历史 | git log --oneline --graph --all |
-| 查看某次提交 | git show COMMIT |
-| 查看远程地址 | git remote -v |
-| 获取远程更新 | git fetch --prune origin |
-| 查看分支 | git branch -avv |
-| 查看已跟踪文件 | git ls-files |
-| 文件历史 | git log -- PATH |
-| 重命名文件 | git mv OLD NEW |
-| 删除已跟踪文件 | git rm -- PATH |
-
-重命名、删除后均需审查、commit、push。PATH、COMMIT、OLD、NEW 等为占位符，替换为实际值；包含空格的路径使用引号。
-
-## 6. 分支与 PR
-
-多人协作或较大修改优先使用分支。确保 main 干净且同步后：
-
-```bash
-git switch main
-git pull --ff-only
 git switch -c docs/update-guide
 ```
 
-编辑文档，按第 3 节暂存并提交，然后：
+仅在新分支上执行第 2、3 步，与目标分支 `origin/main` 比较。把第 4 步替换为以下操作，确认推送后再创建拉取请求（PR）。
 
 ```bash
-git push -u origin HEAD
+git push -u origin HEAD &&
 gh pr create --base main --fill
-gh pr status
 ```
 
-在 GitHub 审查并合并 PR 后，切回 main 并拉取最新版本。个人小型文档仓库可按现有规则直接提交 main；受保护分支必须遵循保护规则。
+提交 PR 后用 `gh pr diff` 复查差异。用 `gh pr status` 查看进度。合并后，确认没有未保存的改动，再运行 `git switch main && git pull --ff-only`。
 
-## 7. 撤销与冲突处理
+## Lazygit
 
-| 场景 | 操作 |
+可选。用 `pkg search lazygit` 确认软件源提供后，执行 `pkg install lazygit`，进入仓库运行 `lazygit`。先在练习仓库试用。
+
+| 目标 | 默认操作与检查 |
 | --- | --- |
-| 取消暂存但保留修改 | git restore --staged -- PATH |
-| 放弃未暂存的修改 | git restore -- PATH |
-| 撤销已共享的提交 | git revert COMMIT |
-| 查看引用变动历史 | git reflog |
-| 放弃正在进行的合并 | git merge --abort |
-| 放弃正在进行的变基 | git rebase --abort |
+| 暂存 | 文件面板选择文件，按 `Space`，核对暂存差异 |
+| 提交 | 按 `c` 填写说明，确认提交列表出现新记录 |
+| 推送 | 核对分支与待推送历史后按大写 `P`，再用第 4 步的 fetch 与计数命令核验 |
+| 查看帮助或退出 | `?` 查看当前版本按键，`q` 返回或退出 |
 
-restore 会丢弃指定的未暂存修改，执行前检查 diff 并备份。revert 会创建反向提交，审查后再推送。不要使用 reset --hard、clean -fd 或强制推送作为默认修复手段。
+## 故障与撤销
 
-### 多设备分叉
+| 情况 | 建议 |
+| --- | --- |
+| `not a git repository` | 用 `pwd` 检查所在目录，再进入仓库 |
+| `Repository not found` | 核对 `gh auth status`、`git remote -v` 和仓库权限 |
+| `origin already exists` | 核对已有地址，不要重复添加 |
+| 中文路径显示为数字转义 | `git config --global core.quotepath false` |
+| 缺少 `libcrypto` | 备份后检查 Termux 软件源，执行 `pkg update && pkg upgrade` |
+| 想取消暂存 | `git restore --staged -- 文件名` 保留本地改动 |
+| 想丢弃未暂存改动 | 先备份并检查 `git diff`。`git restore -- 文件名` 会覆盖工作区内容 |
+| 撤销已共享的普通提交 | `git revert 提交号` 创建反向提交，审查后推送。旧内容仍在历史中 |
 
-```mermaid
-flowchart TD
- A[git fetch origin] --> B[检查本地与远程提交]
- B --> C{分支关系}
- C -->|仅远程领先| D[git pull --ff-only]
- C -->|仅本地领先| E[审查后 git push]
- C -->|双方分叉| F[判断本地提交是否已共享]
- F -->|未共享且工作区干净| G[可选择 rebase]
- F -->|已共享| H[按团队规范合并]
- G --> I{发生冲突?}
- I -->|是| J[解决冲突或 abort]
- I -->|否| E
- J -->|解决并继续完成| E
-```
+<details>
+<summary>命令速查与可选快捷方式</summary>
 
+| 目标 | 命令 |
+| --- | --- |
+| 分支与跟踪关系 | `git branch -avv` |
+| 提交图、单次变更 | `git log --oneline --graph --all`、`git show 提交号` |
+| 已跟踪文件、单文件历史 | `git ls-files`、`git log -- 文件名` |
+| 重命名、删除已跟踪文件 | `git mv 原名 新名`、`git rm -- 文件名`，会暂存变更 |
+| 定位本地历史位置 | `git reflog` |
+| 列出仓库、打开网页 | `gh repo list`、`gh repo view --web` |
+| 克隆、派生项目 | `gh repo clone OWNER/REPO`、`gh repo fork OWNER/REPO --clone` |
 
-```bash
-git fetch origin
-git status -sb
-git log --oneline --left-right HEAD...origin/main
-```
-
-先判断本地与远程各自的提交。仅在工作区干净且确认本地独有提交尚未共享时，可选择 git rebase origin/main。遇到冲突，编辑冲突文件、git add -- PATH、git rebase --continue；不确定则 git rebase --abort。已共享历史应采用团队约定的合并流程。
-
-## 8. Termux 交互式 Git（可选）
-
-```bash
-pkg search lazygit
-pkg install lazygit
-cd ~/projects/arch-knowledge-base
-lazygit
-```
-
-使用方向键选择文件，Space 暂存，c 提交，P 推送，p 拉取，? 查看当前版本快捷键，q 退出。软件包是否可用取决于当前软件源。Lazygit 不改变 Git 的底层机制。
-
-### Lazygit 实操验收
-
-| 步骤 | 操作 | 验收 |
-| --- | --- | --- |
-| 1 | 修改一个测试文档并打开 lazygit | 文件面板显示修改 |
-| 2 | 选中文件，按 Space | 文件进入暂存区 |
-| 3 | 检查差异，按 c 输入提交说明 | 出现新提交 |
-| 4 | 按 P 推送 | 无推送错误 |
-| 5 | 退出后执行 git status -sb | 无意外修改或未推送提交 |
-
-快捷键以当前版本帮助为准。先在测试分支练习。
-
-可选快捷命令：
+把文件名和提交号替换为实际值。含空格的路径用双引号包住。常用命令可按需缩写。
 
 ```bash
 git config --global alias.st "status -sb"
 git config --global alias.lg "log --oneline --graph --all"
 ```
 
-## 9. 故障速查
+</details>
 
-| 现象 | 处理 |
-| --- | --- |
-| not a git repository | pwd，进入正确仓库目录 |
-| Untracked files | git add -- PATH |
-| Changes to be committed | 审查后 git commit |
-| Everything up-to-date | 检查是否漏掉 commit |
-| 中文文件名转义 | git config --global core.quotepath false |
-| Repository not found | 检查认证、远程地址、仓库权限 |
-| origin already exists | git remote -v，不重复添加 |
-| non-fast-forward | fetch 并分析分叉，禁止盲目强推 |
-| 缺少 libcrypto 等动态库 | 检查 Termux 软件源，备份后 pkg update && pkg upgrade |
+## 参考与维护
 
-## 10. 安全与长期维护
+[Git 状态](https://git-scm.com/docs/git-status) · [提交计数](https://git-scm.com/docs/git-rev-list) · [变基](https://git-scm.com/docs/git-rebase) · [GitHub CLI](https://cli.github.com/manual/) · [Lazygit](https://github.com/jesseduffield/lazygit) · [返回知识库](../README.md)
 
-- 仓库放在 Termux 私有目录，Android 公共存储仅用于文件交换。
-- 不提交密码、Token、SSH 私钥、企业敏感代码或未获授权的资料。
-- 提交前检查 git status 和 git diff --cached。
-- 多端编辑前先同步，避免并发修改同一文件。
-- 提交信息使用 docs、feat、fix、refactor、chore 等类型，描述实际变更。
-- 普通 Git 不适合频繁更新的大型二进制资产；详见文件上传手册。
-- 每次发现新问题，先验证解决方案，再更新对应章节和变更记录，不重复创建手册。
+修改示例时，在练习仓库验证成功路径和失败分支，再更新本页。文件导入细节由专项手册维护。
 
-## 11. 官方参考
-
-- [Git 文档](https://git-scm.com/docs)
-- [GitHub CLI 手册](https://cli.github.com/manual/)
-- [Termux](https://github.com/termux/termux-app)
-- [Lazygit](https://github.com/jesseduffield/lazygit)
-
-## 12. 变更记录
-
-| 版本 | 日期 | 内容 |
+| 版本 | 日期 | 变更 |
 | --- | --- | --- |
-| V1.0 | 2026-12-21 | 建立日常 Git/GitHub 操作 SOP，与文件上传手册分工 |
-| V1.1 | 2026-12-21 | 增加快速导航、SVG 四区架构图、提交与分叉流程图、Lazygit 验收步骤 |
+| V1.2 | 2026-12-21 | 日常操作前置，增加待推送历史审查、四种同步状态和远端验收 |
+| V1.1 | 2026-12-21 | 增加快速导航、SVG、流程图与 Lazygit 验收 |
+| V1.0 | 2026-12-21 | 建立日常 Git 与 GitHub 操作手册 |

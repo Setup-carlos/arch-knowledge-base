@@ -1,106 +1,96 @@
-# Android Termux 文件提交 GitHub 操作手册
+# 从 Android 下载目录导入文件
 
-- 版本：V1.0
-- 更新日期：2026-12-21
-- 适用环境：Android / Termux / Git / GitHub CLI
-- 仓库：Setup-carlos/arch-knowledge-base
-- 本地路径：~/projects/arch-knowledge-base
+**专项操作手册 · V1.1 · 2026-12-21**　适用于已在 Termux 中克隆的仓库。
 
-## 1. 首次配置（仅执行一次）
+目标是把一份自写的 `架构笔记.md` 从平板复制到 `docs/`，最后确认 GitHub 上的文件与本地一致。PDF 和图片也可按此流程核验。
 
-```bash
-pkg install git gh
-gh auth login
-gh auth setup-git
-git config --global core.quotepath false
-termux-setup-storage
-```
+> **先确认发布范围。** 公开仓库只放可公开分发的内容。检查文件正文、截图、元数据和文件名。私人资料、未获授权公开的教材、密钥和内部数据留在仓库外。
 
-登录选择 GitHub.com、HTTPS，按提示完成授权。Git 提交身份需配置 user.name 和 user.email。已有认证和仓库无需重复初始化。新设备可使用 gh repo clone Setup-carlos/arch-knowledge-base 克隆仓库。
+## 先选起点
 
-## 2. 日常文件上传
-
-先将文件下载至 Android Download 目录。进入仓库并检查状态：
-
-```bash
-cd ~/projects/arch-knowledge-base
-git status -sb
-git pull --ff-only
-ls -lh ~/storage/downloads/
-```
-
-若同步失败或存在意外修改，先处理，不要强制覆盖。
-
-以书籍 PDF 为例（文件名按实际情况替换）：
-
-```bash
-mkdir -p references/books
-cp -i ~/storage/downloads/系统架构设计师教程第二版.pdf references/books/
-ls -lh references/books/
-git add -- references/books/系统架构设计师教程第二版.pdf
-git diff --cached --stat
-git status
-```
-
-确认暂存区仅包含预期文件后：
-
-```bash
-git commit -m "docs: add architecture textbook" && git push
-```
-
-## 3. 验证
-
-```bash
-git status
-git log -1 --oneline
-gh repo view --web
-```
-
-预期：working tree clean，分支与 origin/main 同步，GitHub 页面存在目标文件。必要时执行 git fetch origin 再检查状态。
-
-## 4. Git 数据流
-
-工作区 → git add → 暂存区 → git commit → 本地仓库 → git push → GitHub。
-
-push 传输提交，而不是工作区或暂存区文件。
-
-## 5. 常见故障
-
-| 现象 | 原因及处理 |
+| 目前在哪里 | 从哪里继续 |
 | --- | --- |
-| No command 。 git found | 粘贴时混入中文标点，重新输入 git add |
-| Untracked files | 文件未暂存，执行 git add -- 文件路径 |
-| Changes to be committed | 已暂存，执行 git commit 后再 push |
-| Everything up-to-date | 无新提交需要推送，不代表新文件已上传 |
-| 中文路径显示八进制转义 | git config --global core.quotepath false |
-| Repository not found | 检查 gh auth status、git remote -v 及仓库权限 |
-| Unable to add remote origin | origin 已存在，检查地址，不重复添加 |
-| non-fast-forward | 先 fetch 并检查分支差异，不使用强制推送 |
-| Permission denied / 文件不存在 | 检查 Android 存储授权和实际文件名 |
+| 首次从 Android 读文件 | [授权与定位](#授权与定位) |
+| 已有权限，准备导入 | 先完成[主手册第一步](termux-git-handbook.md#日常提交)，再[复制](#复制到仓库) |
+| 文件已在仓库里 | [检查与暂存](#检查与暂存)，不必重复复制 |
+| 已暂存或已提交 | 直接看[主手册状态表](termux-git-handbook.md#推送后找不到文件) |
+| 已推送 | [核验远端文件](#核验远端文件) |
 
-## 6. 文件分类与安全
+## 授权与定位
 
-- docs/：操作手册、技术文档。
-- references/books/：具有合法存储权限的学习资料。
-- GitHub 普通 Git 单文件上限为 100 MiB；较大文件评估 Git LFS 及其配额成本。
-- 不提交 Token、SSH 私钥、密码、企业敏感文件。
-- 版权资料仅在合法授权范围内私人存储，不公开传播。
-- Git 仓库保存在 Termux 私有目录；公共存储仅用于文件交换。
-- 不使用 git add . 盲目暂存全部文件，不使用 git push --force 解决同步问题。
+首次执行 `termux-setup-storage`，按 Android 提示授权。回到 Termux 查看实际文件名。
 
-## 7. 维护规则
+```bash
+ls -lh "$HOME/storage/downloads/"
+```
 
-每次实际操作发现新问题时，更新本手册对应章节并记录版本及日期。修改后检查 diff、提交、推送。不要在文档中记录认证密钥。
+`~/storage/downloads` 对应共享下载目录。若看不到文件，检查应用是否已将它保存到 Download，以及文件名是否自动附加了 `(1)`。保留仓库在 Termux 私有目录。
 
-## 8. 官方参考
+## 复制到仓库
 
-- https://github.com/termux/termux-app
-- https://cli.github.com/manual/
-- https://git-scm.com/docs
-- https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+完成[主手册第一步](termux-git-handbook.md#日常提交)后，保持在同一个 Termux 会话和仓库根目录。按实际文件名修改前两行。
 
-## 9. 变更记录
+```bash
+src="$HOME/storage/downloads/架构笔记.md"
+dst="docs/架构笔记.md"
+ls -lh -- "$src"
+```
 
-| 版本 | 日期 | 内容 |
+确认选对源文件，再执行下列命令。`cp -i` 遇到同名文件会询问是否覆盖。若不确定，回答 `n` 并停止，换一个目标文件名再复制。
+
+```bash
+cp -i -- "$src" "$dst"
+```
+
+```bash
+src_id=$(git hash-object --no-filters -- "$src") &&
+dst_id=$(git hash-object --no-filters -- "$dst") &&
+test "$src_id" = "$dst_id" && echo "复制一致"
+```
+
+只有看到“复制一致”才继续。若需保留 Markdown 原始换行，先检查仓库的 `.gitattributes` 和 Git 换行配置，不要随意改全局设置。
+
+## 检查与暂存
+
+若跳过了复制步骤或重新打开过 Termux，先回到仓库根目录并设置 `dst="docs/架构笔记.md"`，路径按实际情况填写。执行下方第一条命令时，新文件应看到 `??`，已有文件被修改时通常看到 `M`。
+
+```bash
+git status --short -- "$dst"
+git add -- "$dst" &&
+git diff --cached --stat &&
+git status -sb
+```
+
+- **文本**　执行 `git diff --cached` 检查本次提交的全部文本。
+- **PDF 或图片**　打开本地文件检查内容和大小。差异统计无法展示每一页。超过 100 MiB 的单文件先评估 [Git LFS 与配额](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
+- **没有变化**　可能已跟踪且内容相同。用 `git ls-files -- "$dst"` 和 `git check-ignore -v -- "$dst"` 区分已跟踪与被忽略，不要直接强制添加。
+
+确认暂存区只包含预期文件，返回[主手册日常提交](termux-git-handbook.md#日常提交)执行第 3、4 步。提交说明可用 `docs: add architecture notes`。若只是 `add` 后就 `push`，GitHub 还收不到新文件。
+
+## 核验远端文件
+
+保持在仓库根目录。确认 `dst` 是本次上传的相对路径，且之后没有再次编辑文件。
+
+```bash
+git fetch origin &&
+local_id=$(git hash-object --no-filters -- "$dst") &&
+remote_id=$(git rev-parse --verify "origin/main:$dst") &&
+printf '本地 %s\n远端 %s\n' "$local_id" "$remote_id"
+```
+
+| 结果 | 怎么判断 |
+| --- | --- |
+| 两个编号相同 | 刚获取的 `origin/main` 中，该路径的 Git 对象与本地原始字节对应的对象相同 |
+| 远端路径不存在 | 核对分支、大小写、文件名和提交历史，先不要重复上传 |
+| 两个编号不同 | 检查文件是否又被改过，或换行、过滤器是否转换了内容。Git LFS 存储指针，需另行核验实际下载的文件 |
+
+若提示 `Permission denied`，检查 Android 存储权限。若出现 `。git` 或找不到命令，删除粘贴时混入的中文标点。推送被拒绝时转到[多端同步](termux-git-handbook.md#多端同步)。
+
+## 参考与维护
+
+[Termux 存储说明](https://github.com/termux/termux-packages/wiki/Termux-file-system-layout) · [git hash-object](https://git-scm.com/docs/git-hash-object) · [返回知识库](../README.md)
+
+| 版本 | 日期 | 变更 |
 | --- | --- | --- |
-| V1.0 | 2026-12-21 | 基于实际 Termux 上传 PDF 的操作与故障整理初版 |
+| V1.1 | 2026-12-21 | 以自写笔记演示，增加同名保护、复制和远端对象核验 |
+| V1.0 | 2026-12-21 | 整理 Android 文件上传和常见故障 |
