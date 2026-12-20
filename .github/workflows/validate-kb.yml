@@ -1,0 +1,41 @@
+name: validate-kb
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check frontmatter in content notes
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, sys
+
+          roots = ["01-foundations", "02-architecture-core", "03-domain-practices", "04-labs-and-adr", "05-derived-skills"]
+          required = ["title:", "chapter:", "status:", "tags:", "updated:"]
+          errors = []
+
+          for root in roots:
+              p = pathlib.Path(root)
+              if not p.exists():
+                  continue
+              for f in p.rglob("*.md"):
+                  text = f.read_text(encoding="utf-8")
+                  if not text.startswith("---\n"):
+                      errors.append(f"{f}: missing YAML frontmatter")
+                      continue
+                  fm = text.split("---", 2)[1]
+                  for key in required:
+                      if key not in fm:
+                          errors.append(f"{f}: missing '{key}'")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All content notes passed frontmatter validation.")
+          PYEOF
