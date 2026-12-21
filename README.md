@@ -44,6 +44,7 @@
 | **Ch18 安全架构** | [`03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md`](03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md) | BLP、Biba、Clark-Wilson、WPDRRC 与现代零信任 / DevSecOps |
 | **Ch19 大数据** | [`03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md`](03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md) | Lambda、Kappa 与现代湖仓一体（Iceberg / Delta / Paimon） |
 | **现代专题：SRE** | [`03-domain-practices/observability-and-slo.md`](03-domain-practices/observability-and-slo.md) | 可观测性三支柱（Metrics/Logs/Traces）、OpenTelemetry、SLO 与错误预算治理 |
+| **现代专题：一致性** | [`03-domain-practices/distributed-consistency-and-transactions.md`](03-domain-practices/distributed-consistency-and-transactions.md) | 双写问题、Transactional Outbox、CDC（Debezium）、Saga 编排/协同与对账兜底 |
 
 ### 04. 实战决策、源码解剖与设计推演（Labs, ADR & Kata）
 | 类型 | 文档 | 核心主题 |
