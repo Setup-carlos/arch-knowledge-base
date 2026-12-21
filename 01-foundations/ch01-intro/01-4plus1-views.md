@@ -66,4 +66,4 @@ updated: 2026-12-21
 - **场景视图**：用“触发一次定时任务 → Worker 异常宕机 → 自动重试与告警恢复”这一端到端用例，串联验证上述四个视图是否存在单点或幂等漏洞。
 
 ### 最小可验证动作
-下次做系统改造（无论大小）前，先用 10 分钟在 Markdown 里画出上述 5 个视角的简表或 Mermaid 草图，再对照 [工程流水线](../docs/engineering-pipeline.md) 进入 Design / Decide 阶段。
+下次做系统改造（无论大小）前，先用 10 分钟在 Markdown 里画出上述 5 个视角的简表或 Mermaid 草图，再对照 [工程流水线](../../docs/engineering-pipeline.md) 进入 Design / Decide 阶段。
