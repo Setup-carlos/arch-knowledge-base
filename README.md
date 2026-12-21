@@ -1,67 +1,57 @@
-# 系统架构师工程知识库
+# arch-knowledge-base
 
-从一个真实问题开始，用可复现的实验检验架构判断。以《系统架构设计师教程（第 2 版）》为教材索引，按能力查找工程案例。
+面向系统架构设计师（以《系统架构设计师教程（第 2 版）》为知识锚点）与现代一线工程实践（Staff / Principal Architect 视角）的长期架构知识库。
 
-**[开始一课](docs/ansible-playbook-lab.md)　·　[按能力选题](00-meta/progress.md#按能力选题)　·　[十步分析](00-meta/progress.md#十步分析)　·　[提交成果](docs/termux-git-handbook.md#日常提交)**
+所有核心笔记遵循统一的 **YAML frontmatter** 与 **六问分析法（Six-Question Framework）**：
+1. **是什么（边界）**
+2. **为什么需要（痛点）**
+3. **底层原理（机制）**
+4. **怎么协同（交互）**
+5. **故障影响（边界 / 退化）**
+6. **替代方案 / 演进对照（权衡）**
 
-## 先做一个小实验
+---
 
-同一份配置连续部署两次，第二次为什么应该没有变化？如果第二次显示 `changed=0`，能否断定服务已经采用新配置？
+## 🧭 总索引导航
 
-[打开 Ansible 实验](docs/ansible-playbook-lab.md) · 用本地临时目录复现首次写入、重复执行、拒绝无效配置和恢复。无需连接真实服务器。
+### 宪章与元数据（Meta & Charter）
+| 模块 | 文档 | 核心内容 |
+| :--- | :--- | :--- |
+| **工程流水线** | [`docs/engineering-pipeline.md`](docs/engineering-pipeline.md) | 6 阶段开发闭环（Frame → Design → Decide → Build & Guard → Operate → Evolve）、心智模型与工程护栏 |
+| **术语表** | [`00-meta/glossary.md`](00-meta/glossary.md) | 架构、质量属性、分布式与安全高频术语对齐 |
+| **技术演进对照** | [`00-meta/tech-evolution.md`](00-meta/tech-evolution.md) | 教材经典方案 vs 现代一线工程实践演进表 |
 
-## 能力地图
+### 01. 基础底座（Foundations）
+| 章节 | 文档 | 核心主题 |
+| :--- | :--- | :--- |
+| **Ch01 绪论** | [`01-foundations/ch01-intro/01-4plus1-views.md`](01-foundations/ch01-intro/01-4plus1-views.md) | 4+1 架构视图与利益相关者视角映射 |
+| **Ch01 绪论** | [`01-foundations/ch01-intro/02-architect-capability-model.md`](01-foundations/ch01-intro/02-architect-capability-model.md) | 架构演进与架构师能力模型（工具使用者 → 系统设计者 → 架构治理者） |
+| **Ch06 数据库** | [`01-foundations/ch06-database/01-database-orm-and-nosql.md`](01-foundations/ch06-database/01-database-orm-and-nosql.md) | 范式/反范式权衡、B+Tree 索引、ORM 陷阱与 NoSQL 混合持久化选型 |
 
-![十项能力，从计算机基础到架构治理](docs/assets/architecture-map.svg)
+### 02. 架构核心（Architecture Core）
+| 章节 | 文档 | 核心主题 |
+| :--- | :--- | :--- |
+| **Ch07 架构风格** | [`02-architecture-core/ch07-arch-styles/01-arch-styles-and-dssa.md`](02-architecture-core/ch07-arch-styles/01-arch-styles-and-dssa.md) | 五大经典架构风格、混合组合与特定领域软件架构（DSSA） |
+| **Ch08 质量评估** | [`02-architecture-core/ch08-quality-eval/01-quality-attributes-and-atam.md`](02-architecture-core/ch08-quality-eval/01-quality-attributes-and-atam.md) | 质量属性场景六要素、ATAM 效用树、敏感点与权衡点 |
+| **Ch09 可靠性** | [`02-architecture-core/ch09-reliability/01-reliability-fault-tolerance-idempotency.md`](02-architecture-core/ch09-reliability/01-reliability-fault-tolerance-idempotency.md) | MTBF/MTTR 串并联模型、故障防护四件套与幂等实现三板斧 |
+| **Ch10 架构演化** | [`02-architecture-core/ch10-evolution/01-architecture-evolution.md`](02-architecture-core/ch10-evolution/01-architecture-evolution.md) | 互联网流量演化阶梯、绞杀者模式（Strangler Fig）与遗留系统改造 |
 
-[每项能力的练习与验收证据](00-meta/progress.md#按能力选题) · [学习闭环](00-meta/progress.md#学习闭环) · [成果如何关联](00-meta/progress.md#成果归档)
+### 03. 领域实践（Domain Practices）
+| 章节 | 文档 | 核心主题 |
+| :--- | :--- | :--- |
+| **Ch14 云原生** | [`03-domain-practices/ch14-cloud-native/01-cloud-native-architecture.md`](03-domain-practices/ch14-cloud-native/01-cloud-native-architecture.md) | 不可变基础设施、声明式控制循环、12-Factor 与编排层级权衡 |
+| **Ch15 微服务** | [`03-domain-practices/ch15-soa-microservice/01-soa-rest-microservices.md`](03-domain-practices/ch15-soa-microservice/01-soa-rest-microservices.md) | SOA / REST / 微服务演进、模块化单体与分布式单体反模式 |
+| **Ch18 安全架构** | [`03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md`](03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md) | BLP、Biba、Clark-Wilson、WPDRRC 与现代零信任 / DevSecOps |
+| **Ch19 大数据** | [`03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md`](03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md) | Lambda、Kappa 与现代湖仓一体（Iceberg / Delta / Paimon） |
 
-## 选择交付物
+### 04. 实战决策与源码解剖（Labs & ADR）
+| 类型 | 文档 | 核心主题 |
+| :--- | :--- | :--- |
+| **ADR-001** | [`04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md`](04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md) | 分布式任务调度平台控制面拆分（API Server 与 DAG Processor 解耦） |
 
-| 当下要解决的问题 | 入口 |
-| --- | --- |
-| 如何用六个问题说清一项技术？ | [知识卡](templates/concept-note.md) |
-| 如何证明故障根因或优化效果？ | [工程案例](templates/case-study.md) |
-| 如何解释为什么选这个方案？ | [架构决策记录 ADR](templates/adr-template.md) |
-| 如何在平板上提交或处理分叉？ | [Termux Git 手册](docs/termux-git-handbook.md) |
-| 如何导入并核对 Android 文件？ | [文件导入](docs/termux-github-workflow.md) |
+---
 
-公开前逐条检查待推送提交、图片与附件。只发布有权公开的内容。个人成绩、内部地址、令牌和生产日志留在受控环境。
+## 🛠️ 仓库规范与自动化校验
 
-<details>
-<summary>教材与仓库目录</summary>
-
-以下按用途规划。部分目录在首篇内容提交后才会出现在 GitHub。
-
-| 路径 | 用途 |
-| --- | --- |
-| `docs/` | 操作手册与配图 |
-| `00-meta/` | 术语表、技术演进与学习路径 |
-| `01-foundations/` | 基础知识（第 1 至 6 章） |
-| `02-architecture-core/` | 架构核心（第 7 至 11 章） |
-| `03-domain-practices/` | 领域实践（第 12 章起） |
-| `04-labs-and-adr/` | 架构决策、源码分析与实验记录 |
-| `05-derived-skills/` | AI、现代数据栈、DevOps 与 FinOps |
-| `templates/` | 知识卡、决策和案例模板 |
-
-</details>
-
-<details>
-<summary>维护约定与原有演进路线</summary>
-
-按任务选择一个模板，复制到对应主题目录，替换示例和占位符。实测结果附版本、输入和证据，未验证的判断标为假设。已有主题优先更新原文，跨文档使用相对链接。
-
-提交前按 [写入规范](AGENTS.md) 检查元数据，点开改动涉及的图片和链接。现有 `validate-kb` 只检查 01 至 05 目录中 Markdown 的五个字段标记，未检查字段值、链接和操作结果。
-
-## 演进路线
-
-- [ ] **0 → 1**：跑通仓库结构、模板、CI 校验，完成第 1 章卡片
-- [ ] **1 → 5**：覆盖第 5~10 章与第 19 章大数据，沉淀至少 5 篇真实 ADR
-- [ ] **5 → 10**：打通云原生/微服务/安全/通信，产出 2~3 份完整架构方案
-
-</details>
-
-## 工程流水线与元数据
-- [工程流水线与元认知宪章](docs/engineering-pipeline.md)
-- [核心术语表](00-meta/glossary.md)
-- [教材 vs 现代工程对照](00-meta/tech-evolution.md)
+- **CI 自动校验**：通过 `.github/workflows/validate-kb.yml` 自动检查所有笔记的 YAML frontmatter 与目录结构规范。
+- **公私隔离原则**：本仓库为公开仓，仅收录脱敏后的通用架构方法、模型与决策模板；内部环境拓扑、凭证参数与个人工具笔记统一留存于私有仓。
