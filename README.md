@@ -60,3 +60,8 @@
 - [ ] **5 → 10**：打通云原生/微服务/安全/通信，产出 2~3 份完整架构方案
 
 </details>
+
+## 工程流水线与元数据
+- [工程流水线与元认知宪章](docs/engineering-pipeline.md)
+- [核心术语表](00-meta/glossary.md)
+- [教材 vs 现代工程对照](00-meta/tech-evolution.md)
