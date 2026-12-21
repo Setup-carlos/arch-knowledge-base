@@ -48,6 +48,7 @@
 | 类型 | 文档 | 核心主题 |
 | :--- | :--- | :--- |
 | **ADR-001** | [`04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md`](04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md) | 分布式任务调度平台控制面拆分（API Server 与 DAG Processor 解耦） |
+| **源码解剖** | [`04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md`](04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md) | CloudBeaver 分层架构、GraphQL 契约与双栈构建机制（OSGi/Tycho + pnpm Monorepo） |
 
 ---
 
