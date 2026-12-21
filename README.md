@@ -53,6 +53,7 @@
 | **源码解剖 #1** | [`04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md`](04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md) | CloudBeaver 分层架构、GraphQL 契约与双栈构建机制（OSGi/Tycho + pnpm Monorepo） |
 | **源码解剖 #2** | [`04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md`](04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md) | CloudBeaver GraphQL Schema 扩展点、Resolver 鉴权与前后端插件机制 |
 | **设计推演 #1** | [`04-labs-and-adr/kata/01-multi-tenant-sql-sandbox-gateway.md`](04-labs-and-adr/kata/01-multi-tenant-sql-sandbox-gateway.md) | 多租户 SQL 执行沙箱网关（完整 6 阶段推演：边界、容量估算、权衡表与 Pre-mortem） |
+| **设计推演 #2** | [`04-labs-and-adr/kata/02-high-concurrency-distributed-scheduler.md`](04-labs-and-adr/kata/02-high-concurrency-distributed-scheduler.md) | 高并发分布式任务调度器（时间轮、多活分片、租约 Fencing Token 与惊群治理） |
 
 ---
 
