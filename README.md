@@ -36,19 +36,21 @@
 | **Ch09 可靠性** | [`02-architecture-core/ch09-reliability/01-reliability-fault-tolerance-idempotency.md`](02-architecture-core/ch09-reliability/01-reliability-fault-tolerance-idempotency.md) | MTBF/MTTR 串并联模型、故障防护四件套与幂等实现三板斧 |
 | **Ch10 架构演化** | [`02-architecture-core/ch10-evolution/01-architecture-evolution.md`](02-architecture-core/ch10-evolution/01-architecture-evolution.md) | 互联网流量演化阶梯、绞杀者模式（Strangler Fig）与遗留系统改造 |
 
-### 03. 领域实践（Domain Practices）
-| 章节 | 文档 | 核心主题 |
+### 03. 领域实践与现代工程专题（Domain Practices）
+| 章节 / 专题 | 文档 | 核心主题 |
 | :--- | :--- | :--- |
 | **Ch14 云原生** | [`03-domain-practices/ch14-cloud-native/01-cloud-native-architecture.md`](03-domain-practices/ch14-cloud-native/01-cloud-native-architecture.md) | 不可变基础设施、声明式控制循环、12-Factor 与编排层级权衡 |
 | **Ch15 微服务** | [`03-domain-practices/ch15-soa-microservice/01-soa-rest-microservices.md`](03-domain-practices/ch15-soa-microservice/01-soa-rest-microservices.md) | SOA / REST / 微服务演进、模块化单体与分布式单体反模式 |
 | **Ch18 安全架构** | [`03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md`](03-domain-practices/ch18-security-arch/01-security-models-and-zero-trust.md) | BLP、Biba、Clark-Wilson、WPDRRC 与现代零信任 / DevSecOps |
 | **Ch19 大数据** | [`03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md`](03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md) | Lambda、Kappa 与现代湖仓一体（Iceberg / Delta / Paimon） |
+| **现代专题：SRE** | [`03-domain-practices/observability-and-slo.md`](03-domain-practices/observability-and-slo.md) | 可观测性三支柱（Metrics/Logs/Traces）、OpenTelemetry、SLO 与错误预算治理 |
 
 ### 04. 实战决策与源码解剖（Labs & ADR）
 | 类型 | 文档 | 核心主题 |
 | :--- | :--- | :--- |
 | **ADR-001** | [`04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md`](04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md) | 分布式任务调度平台控制面拆分（API Server 与 DAG Processor 解耦） |
-| **源码解剖** | [`04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md`](04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md) | CloudBeaver 分层架构、GraphQL 契约与双栈构建机制（OSGi/Tycho + pnpm Monorepo） |
+| **源码解剖 #1** | [`04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md`](04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md) | CloudBeaver 分层架构、GraphQL 契约与双栈构建机制（OSGi/Tycho + pnpm Monorepo） |
+| **源码解剖 #2** | [`04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md`](04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md) | CloudBeaver GraphQL Schema 扩展点、Resolver 鉴权与前后端插件机制 |
 
 ---
 
