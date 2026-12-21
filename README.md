@@ -45,13 +45,14 @@
 | **Ch19 大数据** | [`03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md`](03-domain-practices/ch19-big-data/01-lambda-kappa-lakehouse.md) | Lambda、Kappa 与现代湖仓一体（Iceberg / Delta / Paimon） |
 | **现代专题：SRE** | [`03-domain-practices/observability-and-slo.md`](03-domain-practices/observability-and-slo.md) | 可观测性三支柱（Metrics/Logs/Traces）、OpenTelemetry、SLO 与错误预算治理 |
 
-### 04. 实战决策与源码解剖（Labs & ADR）
+### 04. 实战决策、源码解剖与设计推演（Labs, ADR & Kata）
 | 类型 | 文档 | 核心主题 |
 | :--- | :--- | :--- |
 | **ADR-001** | [`04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md`](04-labs-and-adr/adr/20261221-airflow3-component-decoupling.md) | 分布式任务调度平台控制面拆分（API Server 与 DAG Processor 解耦） |
 | **ADR-002** | [`04-labs-and-adr/adr/20261221-oss-fork-sync-and-multiarch-docker.md`](04-labs-and-adr/adr/20261221-oss-fork-sync-and-multiarch-docker.md) | 开源项目二开的 `upstream` 分支同步与多架构（x86 → ARM64）Docker 构建策略 |
 | **源码解剖 #1** | [`04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md`](04-labs-and-adr/source-dissection/01-cloudbeaver-architecture.md) | CloudBeaver 分层架构、GraphQL 契约与双栈构建机制（OSGi/Tycho + pnpm Monorepo） |
 | **源码解剖 #2** | [`04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md`](04-labs-and-adr/source-dissection/02-cloudbeaver-graphql-and-plugins.md) | CloudBeaver GraphQL Schema 扩展点、Resolver 鉴权与前后端插件机制 |
+| **设计推演 #1** | [`04-labs-and-adr/kata/01-multi-tenant-sql-sandbox-gateway.md`](04-labs-and-adr/kata/01-multi-tenant-sql-sandbox-gateway.md) | 多租户 SQL 执行沙箱网关（完整 6 阶段推演：边界、容量估算、权衡表与 Pre-mortem） |
 
 ---
 
